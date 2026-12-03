@@ -8,6 +8,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const ENTRY =
   "You can charm a room, outrun a mob and survive centuries — but you can't negotiate with the sun. SPF 1000: daylight, finally on your terms.";
 
+const CHAR_LIMIT = 199;
+const entryLen = [...ENTRY].length;
+if (ENTRY.trim().length === 0 || entryLen > CHAR_LIMIT || ENTRY.includes("\n")) {
+  console.error(
+    `Invalid entry: ${entryLen} chars (limit ${CHAR_LIMIT}), must be a non-blank single line within the limit.`,
+  );
+  process.exit(1);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/entry.txt`, ENTRY, "utf8");
